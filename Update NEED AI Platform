@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEED | AI Business Feasibility</title>
+<title>NEED | AI Business Intelligence</title>
+<meta name="description" content="Discover your business potential with AI-powered feasibility research.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#08111f;color:#f5f7fb;line-height:1.6}
 header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid #263347}
-.logo{font-size:27px;font-weight:800;letter-spacing:3px;color:#55e0bd}
-nav a{color:#c5cede;text-decoration:none;margin-left:20px}
+.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:#55e0bd}
+nav a{color:#c5cede;text-decoration:none;margin-left:22px;font-size:14px}
 .hero{text-align:center;padding:75px 20px 45px}
 .tag{display:inline-block;padding:7px 15px;border:1px solid #286c65;border-radius:30px;color:#65e6c4;font-size:12px;margin-bottom:20px}
 h1{font-size:clamp(36px,6vw,62px);line-height:1.12;margin-bottom:20px}
 h1 span{color:#55e0bd}
 .hero p{max-width:650px;margin:auto;color:#aab7c9;font-size:17px}
-.container{max-width:760px;margin:20px auto 80px;padding:0 20px}
+.container{max-width:780px;margin:20px auto 80px;padding:0 20px}
 .panel{background:#111e30;border:1px solid #263c50;border-radius:18px;padding:32px}
 .panel h2{font-size:25px;margin-bottom:7px}
 .sub{color:#9eafc2;font-size:14px;margin-bottom:25px}
@@ -43,13 +44,13 @@ footer{text-align:center;padding:30px;color:#8392a5;border-top:1px solid #263347
 <section class="hero">
 <div class="tag">AI BUSINESS FEASIBILITY PLATFORM</div>
 <h1>Before You Invest,<br><span>Know Your Chances.</span></h1>
-<p>Discover whether your business idea has real market potential. Get market insights, competitor research and financial feasibility analysis.</p>
+<p>Discover whether your business idea has real market potential through market research, competitor intelligence and financial feasibility.</p>
 </section>
 
 <main class="container" id="analyze">
 <section class="panel">
 <h2>Analyze Your Business Idea</h2>
-<p class="sub">Tell us about your idea to prepare a business feasibility assessment.</p>
+<p class="sub">Enter a few details. Let NEED help you evaluate your business opportunity.</p>
 
 <form id="businessForm">
 <label for="businessName">Business Name</label>
@@ -84,19 +85,18 @@ footer{text-align:center;padding:30px;color:#8392a5;border-top:1px solid #263347
 </div>
 
 <label for="idea">Describe Your Business Idea</label>
-<textarea id="idea" placeholder="Explain what you want to sell, who your customers will be, and how your business will work..." required></textarea>
+<textarea id="idea" placeholder="Explain your product or service, target customers and business model..." required></textarea>
 
 <button type="submit">Evaluate My Business Idea →</button>
-<p class="note">Your information will be used to prepare your business assessment.</p>
+<p class="note">AI research integration is required for live market analysis.</p>
 </form>
-
 <div id="message" role="status"></div>
 </section>
 
 <section class="features" id="features">
-<div class="feature"><h3>Market Research</h3><p>Explore demand, target customers and market opportunities.</p></div>
-<div class="feature"><h3>Competitor Analysis</h3><p>Understand competitors and market positioning.</p></div>
-<div class="feature"><h3>Financial Feasibility</h3><p>Estimate investment, expenses, revenue and profitability.</p></div>
+<div class="feature"><h3>Market Research</h3><p>Explore demand, customers and market opportunities.</p></div>
+<div class="feature"><h3>Competitor Analysis</h3><p>Discover competitors and market positioning.</p></div>
+<div class="feature"><h3>Financial Analysis</h3><p>Evaluate investment, expenses and potential revenue.</p></div>
 </section>
 </main>
 
@@ -107,7 +107,7 @@ document.getElementById("businessForm").addEventListener("submit",function(event
 event.preventDefault();
 const message=document.getElementById("message");
 message.style.display="block";
-message.textContent="Your information has been entered successfully. The AI research engine is not connected yet. AI and live research services will be integrated in the next development stage.";
+message.textContent="Your business details have been entered. The live AI research engine is not connected yet. This feature will be activated after AI and market research integration.";
 });
 </script>
 </body>
