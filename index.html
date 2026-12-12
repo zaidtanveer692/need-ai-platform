@@ -3,148 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEED | Business Validator</title>
+<title>NEED | AI Business Feasibility</title>
+<meta name="description" content="Evaluate your business idea with AI-powered market research and feasibility analysis.">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 8%;border-bottom:1px solid #263449}
-.logo{font-size:30px;font-weight:bold;color:#64e5b0}
-main{max-width:850px;margin:45px auto;padding:20px}
-h1{font-size:38px}
-p{color:#aab7c8;line-height:1.6}
-form,.result{background:#142136;padding:25px;border-radius:15px}
-label{display:block;margin:18px 0 8px;font-weight:bold}
-input,select,textarea{width:100%;padding:13px;border:1px solid #40516a;border-radius:8px;background:#0b1220;color:white;font-size:15px}
-textarea{min-height:90px;resize:vertical}
-button{background:#64e5b0;color:#092017;border:0;padding:15px 22px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:22px;width:100%;font-size:16px}
-.result{margin-top:25px;display:none}
-.result h2{color:#64e5b0}
-.stat{padding:14px;background:#0b1220;border-radius:9px;margin:10px 0}
-small{color:#aab7c8}
-footer{text-align:center;padding:30px;color:#8290a5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#08111f;color:#f5f7fb;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid #263347}
+.logo{font-size:27px;font-weight:800;letter-spacing:3px;color:#55e0bd}
+nav a{color:#c5cede;text-decoration:none;margin-left:25px;font-size:14px}
+.hero{text-align:center;padding:75px 20px 45px}
+.tag{display:inline-block;padding:7px 15px;border:1px solid #286c65;border-radius:30px;color:#65e6c4;font-size:12px;margin-bottom:20px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.12;margin-bottom:20px}
+h1 span{color:#55e0bd}
+.hero p{max-width:650px;margin:auto;color:#aab7c9;font-size:17px}
+.container{max-width:760px;margin:20px auto 80px;padding:0 20px}
+.panel{background:#111e30;border:1px solid #263c50;border-radius:18px;padding:32px;box-shadow:0 20px 70px #0005}
+.panel h2{font-size:25px;margin-bottom:7px}
+.sub{color:#9eafc2;font-size:14px;margin-bottom:25px}
+label{display:block;font-size:14px;font-weight:600;margin:17px 0 8px}
+input,textarea,select{width:100%;padding:14px;background:#091525;border:1px solid #34465c;border-radius:9px;color:white;font-size:15px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#55e0bd}
+textarea{min-height:125px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+button{width:100%;padding:16px;margin-top:25px;border:0;border-radius:9px;background:#55e0bd;color:#071720;font-size:16px;font-weight:800;cursor:pointer}
+button:hover{background:#7af0d2}
+.note{font-size:12px;color:#91a1b4;margin-top:14px;text-align:center}
+#message{display:none;margin-top:20px;padding:16px;border-radius:10px;background:#182b40;color:#bcefe2;font-size:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:35px 0}
+.feature{background:#111e30;border:1px solid #263c50;padding:20px;border-radius:13px}
+.feature h3{font-size:15px;margin-bottom:8px;color:#62e3c2}
+.feature p{font-size:13px;color:#aab7c9}
+footer{text-align:center;padding:30px;color:#8392a5;border-top:1px solid #263347;font-size:13px}
+@media(max-width:600px){header{padding:18px 5%}nav a{margin-left:10px;font-size:12px}.panel{padding:22px}.grid,.features{grid-template-columns:1fr}.hero{padding-top:55px}}
 </style>
 </head>
 <body>
-<header><div class="logo">NEED.</div></header>
 
-<main>
-<h1>Test Your Business Idea.</h1>
-<p>Answer these questions to receive a preliminary business feasibility assessment.</p>
+<header>
+  <div class="logo">NEED.</div>
+  <nav>
+    <a href="#analyze">Analyze Idea</a>
+    <a href="#features">Features</a>
+  </nav>
+</header>
 
-<form id="businessForm">
-<label>Business Name</label>
-<input id="name" required placeholder="Enter business name">
-
-<label>Business Idea</label>
-<textarea id="idea" required placeholder="Describe your business idea"></textarea>
-
-<label>Country</label>
-<input id="country" required placeholder="e.g. Pakistan, USA, UK">
-
-<label>City</label>
-<input id="city" placeholder="Enter city">
-
-<label>Business Industry</label>
-<select id="industry" required>
-<option value="">Select industry</option>
-<option>Food and Beverage</option>
-<option>Technology</option>
-<option>Retail</option>
-<option>Manufacturing</option>
-<option>Education</option>
-<option>Healthcare</option>
-<option>Services</option>
-<option>Other</option>
-</select>
-
-<label>Starting Investment</label>
-<input id="investment" type="number" min="0" required placeholder="Amount in local currency">
-
-<label>One-time Startup Costs</label>
-<input id="startup" type="number" min="0" required placeholder="Equipment, setup, registration etc.">
-
-<label>Expected Monthly Expenses</label>
-<input id="expenses" type="number" min="0" required placeholder="Rent, salaries, supplies etc.">
-
-<label>Expected Selling Price Per Unit</label>
-<input id="price" type="number" min="0" step="any" required>
-
-<label>Expected Units Sold Per Month</label>
-<input id="sales" type="number" min="0" required>
-
-<label>Do You Have Potential Customers?</label>
-<select id="customers" required>
-<option value="">Select answer</option>
-<option value="yes">Yes, confirmed potential customers</option>
-<option value="some">Some interested customers</option>
-<option value="no">Not yet</option>
-</select>
-
-<label>Do You Have Competitors?</label>
-<select id="competition" required>
-<option value="">Select answer</option>
-<option value="many">Many competitors</option>
-<option value="few">A few competitors</option>
-<option value="none">No known competitors</option>
-<option value="unknown">I don't know</option>
-</select>
-
-<button type="submit">Generate Preliminary Assessment →</button>
-</form>
-
-<section class="result" id="result">
-<h2>NEED Assessment</h2>
-<div id="report"></div>
-<button onclick="window.print()">Print / Save as PDF</button>
+<section class="hero">
+  <div class="tag">AI BUSINESS FEASIBILITY PLATFORM</div>
+  <h1>Before You Invest,<br><span>Know Your Chances.</span></h1>
+  <p>Discover whether your business idea has real market potential. Get market insights, competitor research and financial feasibility analysis.</p>
 </section>
+
+<main class="container" id="analyze">
+  <section class="panel">
+    <h2>Analyze Your Business Idea</h2>
+    <p class="sub">Tell us about your idea. NEED will use your information to prepare a feasibility assessment.</p>
+
+    <form id="businessForm">
+      <label for="businessName">Business Name</label>
+      <input id="businessName" placeholder="e.g. NEED Water" required>
+
+      <div class="grid">
+        <div>
+          <label for="country">Country</label>
+          <input id="country" placeholder="e.g. Pakistan" required>
+        </div>
+        <div>
+          <label for="city">City</label>
+          <input id="city" placeholder="e.g. Lahore" required>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="budget">Investment Budget</label>
+          <input id="budget" type="number" min="1" placeholder="e.g. 10000" required>
+        </div>
+        <div>
+          <label for="currency">Currency</label>
+          <select id="currency" required>
+            <option value="">Select currency</option>
+            <option>USD</option>
+            <option>PKR</option>
+            <option>GBP</option>
+            <option>EUR</option>
+            <option>AED</option>
+            <option>SAR</option>
+            <option>INR</option>
+            <option>CAD</option>
+            <option>AUD</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="idea">Describe Your Business Idea</label>
+      <textarea id="idea" placeholder="Explain what you want to sell or offer, who your customers will be, and how your business will work..." required></textarea>
+
+      <button type="submit">Evaluate My Business Idea →</button>
+      <p class="note">Your information will be used to prepare your business assessment.</p>
+    </form>
+
+    <div id="message" role="status"></div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="feature">
+      <h3>Market Research</h3>
+      <p>Explore demand, target customers and market opportunities.</p>
+    </div>
+    <div class="feature">
+      <h3>Competitor Analysis</h3>
+      <p>Understand competitors, their offers and market positioning.</p>
+    </div>
+    <div class="feature">
+      <h3>Financial Feasibility</h3>
+      <p>Estimate investment, expenses, revenue and profitability.</p>
+    </div>
+  </section>
 </main>
 
-<footer>NEED. | Business Intelligence & Feasibility</footer>
+<footer>
+  NEED © 2026 | Make Smarter Business Decisions
+</footer>
 
 <script>
-document.getElementById("businessForm").addEventListener("submit",function(e){
-e.preventDefault();
+document.getElementById("businessForm").addEventListener("submit",function(event){
+  event.preventDefault();
 
-const v=id=>document.getElementById(id).value;
-const num=id=>Number(v(id));
-const revenue=num("price")*num("sales");
-const profit=revenue-num("expenses");
-const startup=num("startup");
-const investment=num("investment");
-const cash=investment-startup;
-const breakEven=num("price")>0&&num("sales")>0
-?Math.ceil(num("expenses")/num("price")):"Not available";
+  const business = {
+    name: document.getElementById("businessName").value.trim(),
+    country: document.getElementById("country").value.trim(),
+    city: document.getElementById("city").value.trim(),
+    budget: document.getElementById("budget").value,
+    currency: document.getElementById("currency").value,
+    idea: document.getElementById("idea").value.trim()
+  };
 
-let verdict="More research needed";
-if(cash<0) verdict="Investment shortfall";
-else if(profit>0&&v("customers")==="yes")
-verdict="Promising initial indicators";
-else if(profit<=0)
-verdict="Financial model needs improvement";
+  if(!business.name || !business.country || !business.city ||
+     !business.budget || !business.currency || !business.idea){
+    return;
+  }
 
-document.getElementById("report").innerHTML=`
-<p><b>Business:</b> ${escapeHTML(v("name"))}</p>
-<p><b>Location:</b> ${escapeHTML(v("city"))}, ${escapeHTML(v("country"))}</p>
-<p><b>Industry:</b> ${escapeHTML(v("industry"))}</p>
-<h3>${verdict}</h3>
-<div class="stat">Estimated monthly revenue: ${revenue.toLocaleString()}</div>
-<div class="stat">Estimated monthly operating result: ${profit.toLocaleString()}</div>
-<div class="stat">Remaining startup capital: ${cash.toLocaleString()}</div>
-<div class="stat">Estimated break-even sales volume: ${breakEven} units/month</div>
-<p><b>Customer validation:</b> ${escapeHTML(v("customers"))}</p>
-<p><b>Competition:</b> ${escapeHTML(v("competition"))}</p>
-<p><b>Idea:</b> ${escapeHTML(v("idea"))}</p>
-<hr>
-<small>This is a preliminary calculation based only on user inputs. It excludes variable unit costs, taxes, financing, and other unprovided costs. It is not a verified market feasibility study or an AI-generated verdict.</small>
-`;
-document.getElementById("result").style.display="block";
-document.getElementById("result").scrollIntoView({behavior:"smooth"});
+  document.getElementById("message").style.display="block";
+  document.getElementById("message").textContent =
+    "Your information has been entered successfully. The AI research engine is not connected yet. NEED will provide real market analysis after its AI and research services are integrated.";
 });
-function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
 </script>
+
 </body>
 </html>
