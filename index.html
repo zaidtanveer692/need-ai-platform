@@ -375,6 +375,10 @@ footer strong {color:white}
         research report. Taxes, variable production costs and other
         unreported costs may change the actual result.
       </div>
+      <div class="report-detail">
+  <h3>AI Feasibility Analysis</h3>
+  <p id="aiReport">Your AI-generated assessment will appear here.</p>
+</div>
 
       <button class="secondary" onclick="window.print()">Print Assessment</button>
       <button class="secondary" onclick="location.reload()">New Assessment</button>
@@ -407,10 +411,13 @@ const formatMoney = (value, currency) => {
   }
 };
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", asyns function(event) {
   event.preventDefault();
 
   const name = document.getElementById("business").value.trim();
+  const idea = document.getElementById("idea").value.trim();
+const country = document.getElementById("country").value.trim();
+const city = document.getElementById("city").value.trim();
   const currency = document.getElementById("currency").value;
   const industry = document.getElementById("industry").value;
   const investment = Number(document.getElementById("investment").value);
@@ -421,7 +428,7 @@ form.addEventListener("submit", function(event) {
   const customers = document.getElementById("customers").value;
 
   if (
-    !name || !industry ||
+    !name || !idea || !country || !city || !industry ||
     ![investment,setup,expenses,price,units].every(Number.isFinite) ||
     [investment,setup,expenses,price,units].some(x => x < 0)
   ) {
@@ -484,7 +491,40 @@ form.addEventListener("submit", function(event) {
     "Check competitor pricing, supplier reliability, customer demand, " +
     "regulatory requirements, cash flow and unexpected expenses. " +
     "Your figures are assumptions and actual business performance may differ.";
+const aiReport = document.getElementById("aiReport");
+aiReport.textContent = "NEED AI is analyzing your business idea...";
 
+try {
+  const response = await fetch("https://empty-thunder-c8a8need-ai-engine.zaidtanveer692.workers.dev/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      businessName: name,
+      idea: idea,
+      country: country,
+      city: city,
+      industry: industry,
+      investment: investment,
+      setup: setup,
+      expenses: expenses,
+      price: price,
+      units: units,
+      currency: currency,
+      customers: customers
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success || !data.report) {
+    throw new Error(data.error || "AI analysis failed");
+  }
+
+  aiReport.textContent = data.report;
+
+} catch (error) {
+  aiReport.textContent = "AI analysis failed: " + error.message;
+}
   document.getElementById("report").style.display = "block";
 
   document.getElementById("report").scrollIntoView({
