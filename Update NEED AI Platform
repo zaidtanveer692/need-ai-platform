@@ -3,112 +3,495 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEED | AI Business Intelligence</title>
-<meta name="description" content="Discover your business potential with AI-powered feasibility research.">
+<meta name="theme-color" content="#081426">
+<title>NEED AI | Business Feasibility</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#08111f;color:#f5f7fb;line-height:1.6}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid #263347}
-.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:#55e0bd}
-nav a{color:#c5cede;text-decoration:none;margin-left:22px;font-size:14px}
-.hero{text-align:center;padding:75px 20px 45px}
-.tag{display:inline-block;padding:7px 15px;border:1px solid #286c65;border-radius:30px;color:#65e6c4;font-size:12px;margin-bottom:20px}
-h1{font-size:clamp(36px,6vw,62px);line-height:1.12;margin-bottom:20px}
-h1 span{color:#55e0bd}
-.hero p{max-width:650px;margin:auto;color:#aab7c9;font-size:17px}
-.container{max-width:780px;margin:20px auto 80px;padding:0 20px}
-.panel{background:#111e30;border:1px solid #263c50;border-radius:18px;padding:32px}
-.panel h2{font-size:25px;margin-bottom:7px}
-.sub{color:#9eafc2;font-size:14px;margin-bottom:25px}
-label{display:block;font-size:14px;font-weight:600;margin:17px 0 8px}
-input,textarea,select{width:100%;padding:14px;background:#091525;border:1px solid #34465c;border-radius:9px;color:white;font-size:15px}
-textarea{min-height:125px;resize:vertical}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-button{width:100%;padding:16px;margin-top:25px;border:0;border-radius:9px;background:#55e0bd;color:#071720;font-size:16px;font-weight:800;cursor:pointer}
-.note{text-align:center;color:#91a1b4;font-size:12px;margin-top:14px}
-#message{display:none;margin-top:20px;padding:16px;border-radius:10px;background:#182b40;color:#bcefe2}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:35px 0}
-.feature{background:#111e30;border:1px solid #263c50;padding:20px;border-radius:13px}
-.feature h3{font-size:15px;margin-bottom:8px;color:#62e3c2}
-.feature p{font-size:13px;color:#aab7c9}
-footer{text-align:center;padding:30px;color:#8392a5;border-top:1px solid #263347}
-@media(max-width:600px){header{padding:18px 5%}.grid,.features{grid-template-columns:1fr}.panel{padding:22px}}
+:root {
+  --bg:#081426;
+  --panel:#101f35;
+  --panel2:#142640;
+  --blue:#438cff;
+  --cyan:#40d9df;
+  --text:#f3f7ff;
+  --muted:#9eafc7;
+  --border:rgba(255,255,255,.10);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+html {scroll-behavior:smooth}
+button,input,textarea,select {font:inherit}
+.container {width:min(1120px,92%);margin:auto}
+header {
+  border-bottom:1px solid var(--border);
+  background:rgba(8,20,38,.94);
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(15px);
+}
+.nav {
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo {font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span {color:var(--cyan)}
+.nav a {
+  text-decoration:none;color:var(--text);
+  border:1px solid var(--border);padding:10px 18px;
+  border-radius:9px;font-size:13px;
+}
+.hero {
+  padding:90px 0 65px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#173c6a 0%,transparent 65%);
+}
+.tag {
+  display:inline-block;padding:7px 15px;
+  border:1px solid #32649b;border-radius:30px;
+  color:var(--cyan);font-size:12px;letter-spacing:1px;
+  margin-bottom:23px;
+}
+.hero h1 {
+  font-size:clamp(36px,6vw,65px);
+  line-height:1.13;max-width:850px;margin:auto;
+  letter-spacing:-2px;
+}
+.hero h1 span {
+  background:linear-gradient(90deg,#4c9cff,#49e3df);
+  color:transparent;background-clip:text;
+}
+.hero p {
+  max-width:650px;margin:22px auto;
+  color:var(--muted);font-size:16px;
+}
+.primary {
+  display:inline-block;background:linear-gradient(90deg,#347ef0,#27bfc9);
+  color:white;border:0;border-radius:10px;
+  padding:14px 25px;font-weight:700;
+  text-decoration:none;cursor:pointer;
+}
+.features {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:17px;padding:20px 0 70px;
+}
+.feature {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:24px;
+}
+.feature .emoji {font-size:25px}
+.feature h3 {margin:10px 0 5px;font-size:16px}
+.feature p {color:var(--muted);font-size:13px}
+.section-title {text-align:center;margin-bottom:30px}
+.section-title h2 {font-size:32px}
+.section-title p {color:var(--muted);margin-top:7px}
+.assessment {padding:55px 0 90px}
+.form-card {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:20px;padding:clamp(20px,4vw,38px);
+}
+.form-heading {margin-bottom:25px}
+.form-heading h3 {font-size:23px}
+.form-heading p {color:var(--muted);font-size:13px}
+.grid {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:19px;
+}
+.field {display:flex;flex-direction:column;gap:7px}
+.field.full {grid-column:1/-1}
+label {font-size:13px;font-weight:600}
+input,select,textarea {
+  width:100%;background:#09172a;
+  border:1px solid #2b3e58;border-radius:9px;
+  color:white;padding:13px;outline:none;
+}
+input:focus,select:focus,textarea:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 2px rgba(67,140,255,.12);
+}
+textarea {min-height:95px;resize:vertical}
+select option {background:#09172a}
+.hint {font-size:11px;color:var(--muted)}
+.check {
+  display:flex;align-items:center;gap:10px;
+  color:var(--muted);font-size:13px;
+}
+.check input {width:auto}
+.submit {
+  width:100%;margin-top:25px;font-size:15px;
+  padding:16px;
+}
+#report {display:none;padding:0 0 85px}
+.report-card {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:18px;padding:28px;
+}
+.report-card h2 {font-size:27px;margin-bottom:5px}
+.report-sub {color:var(--muted);font-size:13px;margin-bottom:25px}
+.metrics {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-bottom:25px;
+}
+.metric {
+  background:var(--panel2);padding:18px;
+  border-radius:12px;border:1px solid var(--border);
+}
+.metric small {color:var(--muted);font-size:11px}
+.metric strong {display:block;font-size:21px;margin-top:5px;overflow-wrap:anywhere}
+.report-detail {
+  border-top:1px solid var(--border);padding:20px 0;
+}
+.report-detail h3 {font-size:16px;margin-bottom:8px}
+.report-detail p {color:var(--muted);font-size:14px}
+.notice {
+  background:#252c39;border:1px solid #59657a;
+  border-radius:10px;padding:14px;
+  color:#d4deed;font-size:12px;margin-top:20px;
+}
+.secondary {
+  background:transparent;color:white;border:1px solid var(--border);
+  border-radius:9px;padding:12px 18px;cursor:pointer;
+  margin-top:18px;
+}
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 0;text-align:center;color:var(--muted);
+  font-size:12px;
+}
+footer strong {color:white}
+@media(max-width:650px) {
+  .features,.grid,.metrics {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+  .hero {padding:65px 0 45px}
+  .hero h1 {letter-spacing:-1px}
+  .nav {height:65px}
+  .nav a {padding:8px 12px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">NEED.</div>
-<nav><a href="#analyze">Analyze Idea</a><a href="#features">Features</a></nav>
+  <div class="container nav">
+    <div class="logo">NEED<span>.</span>AI</div>
+    <a href="#assessment">Start Assessment →</a>
+  </div>
 </header>
 
+<main>
+
 <section class="hero">
-<div class="tag">AI BUSINESS FEASIBILITY PLATFORM</div>
-<h1>Before You Invest,<br><span>Know Your Chances.</span></h1>
-<p>Discover whether your business idea has real market potential through market research, competitor intelligence and financial feasibility.</p>
+  <div class="container">
+    <div class="tag">AI-POWERED BUSINESS INTELLIGENCE</div>
+    <h1>Before You Invest,<br><span>Know Your Chance.</span></h1>
+    <p>
+      Turn your business idea into a structured feasibility assessment.
+      Understand your estimated costs, revenue, profitability and business risks
+      before making an investment decision.
+    </p>
+    <a class="primary" href="#assessment">Evaluate My Business →</a>
+  </div>
 </section>
 
-<main class="container" id="analyze">
-<section class="panel">
-<h2>Analyze Your Business Idea</h2>
-<p class="sub">Enter a few details. Let NEED help you evaluate your business opportunity.</p>
-
-<form id="businessForm">
-<label for="businessName">Business Name</label>
-<input id="businessName" placeholder="e.g. NEED Water" required>
-
-<div class="grid">
-<div>
-<label for="country">Country</label>
-<input id="country" placeholder="e.g. Pakistan" required>
-</div>
-<div>
-<label for="city">City</label>
-<input id="city" placeholder="e.g. Lahore" required>
-</div>
-</div>
-
-<div class="grid">
-<div>
-<label for="budget">Investment Budget</label>
-<input id="budget" type="number" min="1" placeholder="e.g. 10000" required>
-</div>
-<div>
-<label for="currency">Currency</label>
-<select id="currency" required>
-<option value="">Select currency</option>
-<option>USD</option><option>PKR</option><option>GBP</option>
-<option>EUR</option><option>AED</option><option>SAR</option>
-<option>INR</option><option>CAD</option><option>AUD</option>
-<option>Other</option>
-</select>
-</div>
-</div>
-
-<label for="idea">Describe Your Business Idea</label>
-<textarea id="idea" placeholder="Explain your product or service, target customers and business model..." required></textarea>
-
-<button type="submit">Evaluate My Business Idea →</button>
-<p class="note">AI research integration is required for live market analysis.</p>
-</form>
-<div id="message" role="status"></div>
+<section class="container features">
+  <div class="feature">
+    <div class="emoji">📊</div>
+    <h3>Financial Analysis</h3>
+    <p>Estimate revenue, operating profit and investment recovery.</p>
+  </div>
+  <div class="feature">
+    <div class="emoji">🌍</div>
+    <h3>Global Business Vision</h3>
+    <p>Prepare your business assessment from anywhere in the world.</p>
+  </div>
+  <div class="feature">
+    <div class="emoji">💡</div>
+    <h3>Smarter Decisions</h3>
+    <p>Identify important questions and potential business risks.</p>
+  </div>
 </section>
 
-<section class="features" id="features">
-<div class="feature"><h3>Market Research</h3><p>Explore demand, customers and market opportunities.</p></div>
-<div class="feature"><h3>Competitor Analysis</h3><p>Discover competitors and market positioning.</p></div>
-<div class="feature"><h3>Financial Analysis</h3><p>Evaluate investment, expenses and potential revenue.</p></div>
+<section class="assessment" id="assessment">
+  <div class="container">
+    <div class="section-title">
+      <h2>Test Your Business Idea</h2>
+      <p>Complete the details below to generate a preliminary financial assessment.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="form-heading">
+        <h3>Business Information</h3>
+        <p>Tell us about your business idea and financial expectations.</p>
+      </div>
+
+      <form id="businessForm">
+        <div class="grid">
+
+          <div class="field">
+            <label for="business">Business Name *</label>
+            <input id="business" required placeholder="e.g. NEED Water">
+          </div>
+
+          <div class="field">
+            <label for="industry">Business Industry *</label>
+            <select id="industry" required>
+              <option value="">Select industry</option>
+              <option>Technology</option>
+              <option>Food & Beverage</option>
+              <option>Manufacturing</option>
+              <option>Retail & E-commerce</option>
+              <option>Healthcare</option>
+              <option>Education</option>
+              <option>Agriculture</option>
+              <option>Real Estate</option>
+              <option>Transportation</option>
+              <option>Services</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="idea">Describe Your Business Idea *</label>
+            <textarea id="idea" required placeholder="Explain what you want to sell, who your customers are and how your business will work..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="country">Country *</label>
+            <input id="country" required placeholder="e.g. Pakistan">
+          </div>
+
+          <div class="field">
+            <label for="city">City *</label>
+            <input id="city" required placeholder="e.g. Lahore">
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency *</label>
+            <select id="currency">
+              <option value="PKR">PKR (Rs.)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="AED">AED</option>
+              <option value="INR">INR (₹)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="investment">Available Starting Investment *</label>
+            <input type="number" id="investment" min="0" required placeholder="e.g. 500000">
+          </div>
+
+          <div class="field">
+            <label for="setup">One-Time Setup Cost *</label>
+            <input type="number" id="setup" min="0" required placeholder="e.g. 100000">
+          </div>
+
+          <div class="field">
+            <label for="expenses">Monthly Operating Expenses *</label>
+            <input type="number" id="expenses" min="0" required placeholder="e.g. 50000">
+          </div>
+
+          <div class="field">
+            <label for="price">Expected Selling Price Per Unit *</label>
+            <input type="number" id="price" min="0" step="any" required placeholder="e.g. 100">
+          </div>
+
+          <div class="field">
+            <label for="units">Expected Units Sold Per Month *</label>
+            <input type="number" id="units" min="0" required placeholder="e.g. 1000">
+          </div>
+
+          <div class="field">
+            <label for="customers">Do You Have Potential Customers? *</label>
+            <select id="customers" required>
+              <option value="">Select an answer</option>
+              <option value="yes">Yes, confirmed potential customers</option>
+              <option value="some">Some interested customers</option>
+              <option value="no">No, not yet</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button type="submit" class="primary submit">
+          Generate Preliminary Assessment →
+        </button>
+        <p class="hint" style="text-align:center;margin-top:12px">
+          Your figures are used to calculate an initial financial estimate.
+        </p>
+      </form>
+    </div>
+  </div>
 </section>
+
+<section id="report">
+  <div class="container">
+    <div class="report-card">
+      <h2>Your Financial Assessment</h2>
+      <p class="report-sub" id="reportName"></p>
+
+      <div class="metrics">
+        <div class="metric">
+          <small>Estimated Monthly Revenue</small>
+          <strong id="revenue">—</strong>
+        </div>
+        <div class="metric">
+          <small>Estimated Monthly Operating Profit</small>
+          <strong id="profit">—</strong>
+        </div>
+        <div class="metric">
+          <small>Monthly Operating Margin</small>
+          <strong id="margin">—</strong>
+        </div>
+      </div>
+
+      <div class="report-detail">
+        <h3>Financial Overview</h3>
+        <p id="overview"></p>
+      </div>
+
+      <div class="report-detail">
+        <h3>Investment Recovery Estimate</h3>
+        <p id="recovery"></p>
+      </div>
+
+      <div class="report-detail">
+        <h3>Customer Readiness</h3>
+        <p id="readiness"></p>
+      </div>
+
+      <div class="report-detail">
+        <h3>Important Business Considerations</h3>
+        <p id="risks"></p>
+      </div>
+
+      <div class="notice">
+        IMPORTANT: This is an initial financial calculation based only on
+        the information you provided. It is not an AI-generated market
+        research report. Taxes, variable production costs and other
+        unreported costs may change the actual result.
+      </div>
+
+      <button class="secondary" onclick="window.print()">Print Assessment</button>
+      <button class="secondary" onclick="location.reload()">New Assessment</button>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer>NEED © 2026 | Make Smarter Business Decisions</footer>
+<footer>
+  <div class="container">
+    <strong>NEED AI</strong><br>
+    Before You Invest, Know Your Chance.<br>
+    © 2026 NEED AI. All rights reserved.
+  </div>
+</footer>
 
 <script>
-document.getElementById("businessForm").addEventListener("submit",function(event){
-event.preventDefault();
-const message=document.getElementById("message");
-message.style.display="block";
-message.textContent="Your business details have been entered. The live AI research engine is not connected yet. This feature will be activated after AI and market research integration.";
+const form = document.getElementById("businessForm");
+
+const formatMoney = (value, currency) => {
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: currency,
+      maximumFractionDigits: 2
+    }).format(value);
+  } catch {
+    return currency + " " + value.toLocaleString();
+  }
+};
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("business").value.trim();
+  const currency = document.getElementById("currency").value;
+  const industry = document.getElementById("industry").value;
+  const investment = Number(document.getElementById("investment").value);
+  const setup = Number(document.getElementById("setup").value);
+  const expenses = Number(document.getElementById("expenses").value);
+  const price = Number(document.getElementById("price").value);
+  const units = Number(document.getElementById("units").value);
+  const customers = document.getElementById("customers").value;
+
+  if (
+    !name || !industry ||
+    ![investment,setup,expenses,price,units].every(Number.isFinite) ||
+    [investment,setup,expenses,price,units].some(x => x < 0)
+  ) {
+    alert("Please enter valid business information.");
+    return;
+  }
+
+  const revenue = price * units;
+  const profit = revenue - expenses;
+  const margin = revenue > 0 ? (profit / revenue) * 100 : 0;
+  const totalCapital = investment + setup;
+
+  document.getElementById("reportName").textContent =
+    name + " | " + industry;
+
+  document.getElementById("revenue").textContent =
+    formatMoney(revenue,currency);
+
+  document.getElementById("profit").textContent =
+    formatMoney(profit,currency);
+
+  document.getElementById("margin").textContent =
+    revenue > 0 ? margin.toFixed(1) + "%" : "N/A";
+
+  document.getElementById("overview").textContent =
+    "Your estimated monthly revenue is " +
+    formatMoney(revenue,currency) +
+    ". After subtracting the stated monthly operating expenses of " +
+    formatMoney(expenses,currency) +
+    ", your estimated monthly operating result is " +
+    formatMoney(profit,currency) +
+    ". This calculation does not include any additional costs you have not entered.";
+
+  let recovery;
+
+  if (profit > 0 && totalCapital > 0) {
+    recovery = "At the estimated monthly operating profit, recovering " +
+      formatMoney(totalCapital,currency) +
+      " would take approximately " +
+      (totalCapital / profit).toFixed(1) +
+      " months, assuming consistent sales and expenses.";
+  } else if (totalCapital === 0) {
+    recovery = "Enter your investment and setup costs to estimate recovery time.";
+  } else {
+    recovery = "Your current figures do not show a positive monthly operating profit. Investment recovery cannot be estimated.";
+  }
+
+  document.getElementById("recovery").textContent = recovery;
+
+  const readinessMessages = {
+    yes: "You report having potential customers. Validate actual demand, willingness to pay and repeat purchases.",
+    some: "You have some interested customers. More customer validation is recommended before investing.",
+    no: "You have not identified potential customers yet. Research your target market and test demand before committing significant capital."
+  };
+
+  document.getElementById("readiness").textContent =
+    readinessMessages[customers];
+
+  document.getElementById("risks").textContent =
+    "Check competitor pricing, supplier reliability, customer demand, " +
+    "regulatory requirements, cash flow and unexpected expenses. " +
+    "Your figures are assumptions and actual business performance may differ.";
+
+  document.getElementById("report").style.display = "block";
+
+  document.getElementById("report").scrollIntoView({
+    behavior:"smooth"
+  });
 });
 </script>
+
 </body>
 </html>
